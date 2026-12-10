@@ -1,0 +1,822 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>RAM Quest: climb the California Community Colleges</title>
+<meta name="claude:search" content="A scenario-based learning game for Regional Apprenticeship Managers in California. You play a bighorn ram climbing ten trails (curriculum, funding, data, grants, governance, student services, apprenticeship) and a summit finale, answering situation questions with links to Chancellor’s Office resources. Also known as a quiz game, trivia trail, or training simulator.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  color-scheme:light;
+  --bg:#EAF1F4; --card:#FFFFFF; --ink:#12263A; --mute:#4E6475; --line:#C9D7DE;
+  --pine:#2F6F5E; --pine-ink:#FFFFFF; --poppy:#F0A030; --poppy-soft:#FDEFD3; --poppy-ink:#6B4100;
+  --ok-bg:#E1F2EA; --ok-line:#2F6F5E; --bad-bg:#FBE6E2; --bad-line:#B3392A; --bad:#B3392A;
+  --shadow:0 1px 0 rgba(18,38,58,.06),0 10px 26px -14px rgba(18,38,58,.35);
+  --display:"Bricolage Grotesque","Avenir Next","Segoe UI",system-ui,sans-serif;
+  --body:"Figtree","Segoe UI",system-ui,-apple-system,sans-serif;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    color-scheme:dark;
+    --bg:#0E1A25; --card:#16283A; --ink:#E7F0F5; --mute:#9DB2C0; --line:#2B4155;
+    --pine:#5BB89F; --pine-ink:#08231B; --poppy:#F5B648; --poppy-soft:#3A2D12; --poppy-ink:#FFD99A;
+    --ok-bg:#12372D; --ok-line:#5BB89F; --bad-bg:#3E1B17; --bad-line:#F08A7B; --bad:#F59A8C;
+    --shadow:0 1px 0 rgba(0,0,0,.3),0 10px 26px -14px rgba(0,0,0,.7);
+  }
+}
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --bg:#0E1A25; --card:#16283A; --ink:#E7F0F5; --mute:#9DB2C0; --line:#2B4155;
+  --pine:#5BB89F; --pine-ink:#08231B; --poppy:#F5B648; --poppy-soft:#3A2D12; --poppy-ink:#FFD99A;
+  --ok-bg:#12372D; --ok-line:#5BB89F; --bad-bg:#3E1B17; --bad-line:#F08A7B; --bad:#F59A8C;
+  --shadow:0 1px 0 rgba(0,0,0,.3),0 10px 26px -14px rgba(0,0,0,.7);
+}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.5;-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
+h1,h2,h3{font-family:var(--display);line-height:1.12;margin:0;letter-spacing:-.01em}
+h1{font-size:clamp(2rem,6vw,3.1rem);font-weight:800}
+h2{font-size:clamp(1.45rem,4vw,2rem);font-weight:800}
+h3{font-size:1.15rem;font-weight:700}
+p{margin:0 0 .8em}
+a{color:var(--pine);text-underline-offset:3px}
+:focus-visible{outline:3px solid var(--poppy);outline-offset:3px;border-radius:8px}
+.wrap{max-width:880px;margin:0 auto;padding:0 18px 56px}
+header.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;background:var(--bg);border-bottom:1px solid var(--line)}
+header.bar .in{max-width:880px;margin:0 auto;padding:10px 18px;display:flex;align-items:center;gap:12px}
+.brand{display:flex;align-items:center;gap:10px;font-family:var(--display);font-weight:800;font-size:1.15rem;margin-right:auto;background:none;border:0;color:var(--ink);cursor:pointer;padding:0}
+.brand svg{width:40px;height:40px;flex:none}
+.btn{font:inherit;font-weight:600;border-radius:999px;border:2px solid var(--ink);background:transparent;color:var(--ink);padding:9px 18px;cursor:pointer;min-height:44px}
+.btn:hover{background:var(--card)}
+.btn.primary{background:var(--pine);border-color:var(--pine);color:var(--pine-ink)}
+.btn.primary:hover{filter:brightness(1.08)}
+.btn.gold{background:var(--poppy);border-color:var(--poppy);color:#2A1A00}
+.btn.small{padding:6px 14px;min-height:38px;font-size:.92rem}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);padding:22px}
+.mute{color:var(--mute)}
+.row{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+@media(max-width:480px){.brand span{display:none}}
+.btn.icon{padding:6px 10px;display:inline-grid;place-items:center}
+/* title */
+.hero{display:grid;gap:26px;padding-top:28px;align-items:center}
+@media(min-width:760px){.hero{grid-template-columns:260px 1fr;gap:44px;padding-top:44px}}
+.hero .ramwrap{width:min(260px,70%);margin:0 auto}
+.hero .ramwrap svg{width:100%;height:auto;display:block}
+.field{display:grid;gap:6px;margin:18px 0 6px}
+.field label,.field legend{font-weight:700}
+input[type=text]{font:inherit;padding:12px 14px;border-radius:12px;border:2px solid var(--line);background:var(--card);color:var(--ink);width:100%;max-width:340px}
+.swatches{display:flex;gap:10px;flex-wrap:wrap;border:0;padding:0;margin:0}
+.sw{position:relative}
+.sw input{position:absolute;opacity:0;inset:0;cursor:pointer}
+.sw span{display:block;width:44px;height:44px;border-radius:50%;border:3px solid transparent;box-shadow:0 0 0 2px var(--line)}
+.sw input:checked+span{box-shadow:0 0 0 3px var(--ink)}
+.sw input:focus-visible+span{outline:3px solid var(--poppy);outline-offset:3px}
+.note{font-size:.88rem;color:var(--mute);margin-top:22px}
+/* map */
+.mapintro{display:flex;gap:16px;align-items:center;justify-content:space-between;flex-wrap:wrap;padding:20px 0 6px}
+.stats{display:flex;gap:10px;flex-wrap:wrap}
+.chip{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:5px 14px;font-weight:600;font-size:.92rem}
+.map{width:100%;max-width:440px;margin:6px auto 0;display:block;height:auto}
+.map .seg{fill:none;stroke:var(--line);stroke-width:5;stroke-linecap:round;stroke-dasharray:2 11}
+.map .seg.done{stroke:var(--pine);stroke-dasharray:none;stroke-width:6}
+.map .node{cursor:pointer}
+.map .node[aria-disabled=true]{cursor:not-allowed}
+.map .node circle.n{fill:var(--card);stroke:var(--poppy);stroke-width:4}
+.map .node.locked circle.n{stroke:var(--line);fill:var(--bg)}
+.map .node.done circle.n{fill:var(--pine);stroke:var(--pine)}
+.map .node .num{font-family:var(--display);font-weight:800;font-size:19px;fill:var(--ink);text-anchor:middle;dominant-baseline:central}
+.map .node.done .num{fill:var(--pine-ink)}
+.map .node.locked .num{fill:var(--mute)}
+.map .t1{font-family:var(--display);font-weight:700;font-size:15px;fill:var(--ink)}
+.map .t2{font-family:var(--body);font-size:12px;fill:var(--mute)}
+.map .t3{font-family:var(--body);font-size:13px;fill:var(--poppy)}
+.map .node.locked .t1{fill:var(--mute)}
+.map .node:focus-visible circle.n{stroke:var(--ink);stroke-width:5}
+.map .node:hover:not(.locked) circle.n{stroke-width:6}
+/* play */
+.play{display:grid;gap:18px;padding-top:18px}
+@media(min-width:760px){.play{grid-template-columns:150px 1fr;gap:26px}}
+.ramcol{display:flex;gap:12px;align-items:center}
+@media(min-width:760px){.ramcol{flex-direction:column;align-items:flex-start;position:sticky;top:90px;align-self:start}}
+.ramcol svg{width:96px;height:96px;flex:none}
+@media(min-width:760px){.ramcol svg{width:150px;height:150px}}
+.meter{display:flex;gap:6px;flex-wrap:wrap;align-items:center;font-size:.9rem;font-weight:600}
+.dots{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 14px}
+.dot{width:14px;height:14px;border-radius:50%;background:var(--line)}
+.dot.now{background:var(--poppy)}
+.dot.ok{background:var(--pine)}
+.dot.no{background:var(--bad)}
+.q{font-size:1.1rem;font-weight:500;margin-bottom:16px}
+.opts{display:grid;gap:10px}
+.opt{display:flex;gap:12px;align-items:flex-start;text-align:left;font:inherit;background:var(--card);color:var(--ink);border:2px solid var(--line);border-radius:14px;padding:13px 14px;cursor:pointer;min-height:56px}
+.opt:hover:not([disabled]){border-color:var(--ink)}
+.opt .l{flex:none;width:28px;height:28px;border-radius:50%;background:var(--bg);display:grid;place-items:center;font-weight:700;font-size:.9rem}
+.opt.ok{background:var(--ok-bg);border-color:var(--ok-line)}
+.opt.bad{background:var(--bad-bg);border-color:var(--bad-line)}
+.opt.gone{opacity:.35;text-decoration:line-through}
+.opt[disabled]{cursor:default}
+.fb{margin-top:16px;border-radius:16px;padding:18px;border:2px solid var(--line);background:var(--card)}
+.fb.ok{border-color:var(--ok-line);background:var(--ok-bg)}
+.fb.bad{border-color:var(--bad-line);background:var(--bad-bg)}
+.fb h3{margin-bottom:6px}
+.fnote{background:var(--poppy-soft);color:var(--ink);border-radius:12px;padding:12px 14px;margin:12px 0;font-size:.97rem}
+.fnote b{font-family:var(--display)}
+.links{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 14px}
+.links a{display:inline-block;padding:6px 12px;border-radius:999px;border:1.5px solid var(--pine);text-decoration:none;font-weight:600;font-size:.9rem;color:var(--ink);background:var(--card)}
+.links a:hover{background:var(--pine);color:var(--pine-ink)}
+.pts{font-weight:700;color:var(--pine)}
+.stars{font-size:2.1rem;letter-spacing:.1em;color:var(--poppy)}
+.result{text-align:center;padding-top:30px}
+.result .ramwrap{width:170px;margin:0 auto 6px}
+.bigtitle{margin:10px 0 6px}
+.grid2{display:grid;gap:14px}
+@media(min-width:700px){.grid2{grid-template-columns:1fr 1fr}}
+.gnote{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px}
+.gnote.lock{background:transparent;border-style:dashed;color:var(--mute)}
+.gnote b{font-family:var(--display)}
+.sec{margin:30px 0 12px}
+.tabs{display:flex;gap:8px;margin:18px 0 6px;flex-wrap:wrap}
+.confirm{display:inline-flex;gap:8px;align-items:center;flex-wrap:wrap}
+@media(prefers-reduced-motion:no-preference){
+  .bob{animation:bob 1.6s ease-in-out infinite;transform-origin:50% 100%}
+  @keyframes bob{50%{transform:translateY(-3px)}}
+  .hop{animation:hop .45s ease-out}
+  @keyframes hop{35%{transform:translateY(-10px)}}
+}
+</style>
+</head>
+<body>
+<header class="bar"><div class="in" id="bar"></div></header>
+<main class="wrap" id="app" tabindex="-1"></main>
+
+<script>
+/* ------------------------------------------------------------------
+   Resource links (Chancellor’s Office first, then partner agencies)
+------------------------------------------------------------------- */
+const L = {
+  cccco:["CCCCO home","https://www.cccco.edu/"],
+  co:["Chancellor’s Office","https://www.cccco.edu/About-Us/Chancellors-Office"],
+  curr:["Curriculum & Instruction Unit","https://www.cccco.edu/About-Us/Chancellors-Office/Divisions/Educational-Services-and-Support/What-we-do/Curriculum-and-Instruction-Unit"],
+  pcah:["Program & Course Approval Handbook (2026)","https://www.cccco.edu/-/media/CCCCO-Website/docs/2026programandcourseapprovalhandbook131a11y.pdf"],
+  gp:["Guided Pathways","https://www.cccco.edu/College-Professionals/Guided-Pathways"],
+  v2030:["Vision 2030","https://www.cccco.edu/About-Us/Vision-2030"],
+  de:["Dual Enrollment & CCAP","https://www.cccco.edu/About-Us/Chancellors-Office/Divisions/Educational-Services-and-Support/What-we-do/Dual-Enrollment"],
+  data:["CCCCO data tools","https://www.cccco.edu/College-Professionals/Data"],
+  dv:["DataVista","https://datavista.cccco.edu/"],
+  dm:["MIS Data Mart","https://datamart.cccco.edu/"],
+  lb:["LaunchBoard (Cal-PASS Plus)","https://www.calpassplus.org/LaunchBoard/Home.aspx"],
+  mis:["Management Information Systems","https://www.cccco.edu/About-Us/Chancellors-Office/Divisions/Research-Analytics-Data/Management-Information-Systems"],
+  scff:["Student Centered Funding Formula","https://www.cccco.edu/About-Us/Chancellors-Office/Divisions/College-Finance-and-Facilities-Planning/Student-Centered-Funding-Formula/"],
+  appor:["Apportionment reports","https://www.cccco.edu/About-Us/Chancellors-Office/Divisions/College-Finance-and-Facilities-Planning/Apportionment-Reports"],
+  cffp:["College Finance & Facilities Planning","https://www.cccco.edu/About-Us/Chancellors-Office/Divisions/College-Finance-and-Facilities-Planning"],
+  cai:["California Apprenticeship Initiative","https://www.cccco.edu/About-Us/Chancellors-Office/Divisions/Workforce-and-Economic-Development/apprenticeship/ca-apprenticeship-initiative"],
+  appr:["CCCCO apprenticeship funding programs","https://www.cccco.edu/About-Us/Chancellors-Office/Divisions/Workforce-and-Economic-Development/apprenticeship/new-apprenticeship-initiatives"],
+  aif:["DAS Apprenticeship Innovation Funding","https://www.dir.ca.gov/DAS/Grants/Apprenticeship-Innovation-Funding.html"],
+  swp:["Strong Workforce Program","https://www.cccco.edu/About-Us/Chancellors-Office/Divisions/Workforce-and-Economic-Development/Strong-Workforce-Program"],
+  caep:["California Adult Education Program","https://www.cccco.edu/About-Us/Chancellors-Office/Divisions/Workforce-and-Economic-Development/California-Adult-Education-Program"],
+  cep:["Career Education Practices","https://www.cccco.edu/About-Us/Chancellors-Office/Divisions/Workforce-and-Economic-Development/Career-Education-Practices"],
+  nova:["NOVA","https://nova.cccco.edu/"],
+  das:["Division of Apprenticeship Standards","https://www.dir.ca.gov/DAS/"],
+  dol:["U.S. DOL grants","https://www.dol.gov/grants"],
+  appgov:["Apprenticeship.gov","https://www.apprenticeship.gov/"],
+  onet:["O*NET OnLine","https://www.onetonline.org/"],
+  etp:["Employment Training Panel","https://etp.ca.gov/"],
+  cwdb:["California Workforce Development Board","https://cwdb.ca.gov/"],
+  asccc:["Academic Senate for CCC","https://www.asccc.org/"]
+};
+
+/* ------------------------------------------------------------------
+   Question bank. Q(scenario, correct, [wrong x3], why, term, definition, [link keys])
+------------------------------------------------------------------- */
+const Q=(q,ok,bad,why,term,def,links=[])=>({q,ok,bad,why,term,def,links});
+
+const LEVELS=[
+{id:"cur",trail:"Curriculum Canyon",topic:"Curriculum & instruction",gear:"",qs:[
+Q("You’re the RAM supporting a Central Valley almond processor that wants its mechatronics apprentices to take related classes at the local college. The curriculum chair says, “We’ll need the COR first.” What is a Course Outline of Record?",
+ "The official document that defines a course’s objectives, content, assignments, and evaluation methods",
+ ["A state report that converts a college’s student hours into funding","The employer’s schedule of paid on-the-job training hours","A student’s personalized roadmap of courses to a credential"],
+ "The COR is the foundation of curriculum approval under Title 5. If the apprentices’ classes don’t exist as approved courses, there is nothing to deliver. Check what already exists before asking faculty to build something new.",
+ "Course Outline of Record (COR)","The official document defining a course (objectives, content, assignments, evaluation methods); foundational for curriculum approval (Title 5).",["pcah","curr"]),
+Q("A college in Humboldt County has finished faculty review of a new apprenticeship-aligned certificate. Which state system do colleges use to submit courses and programs to the Chancellor’s Office for approval?",
+ "The Curriculum Inventory (COCI)",
+ ["The MIS Data Mart","NOVA","CCCApply"],
+ "COCI is where courses and programs are submitted for Chancellor’s Office approval. The Data Mart is for reading reported data, NOVA tracks workforce funding and reporting, and CCCApply is the student admissions application.",
+ "Curriculum Inventory (COCI)","State system used by colleges to submit courses and programs for Chancellor’s Office approval.",["curr"]),
+Q("A dean in San Diego asks, “Which CCCCO guide lays out the requirements and procedures for approving courses and programs?” What do you send her?",
+ "The Program and Course Approval Handbook (PCAH)",
+ ["The Student Equity Plan","The CCFS-320","The Educational Master Plan"],
+ "The PCAH is the go-to reference. Your eGuide cites the 8th edition, but CCCCO now publishes a 2026 edition, so always check for the newest version before quoting rules to a college partner.",
+ "Program and Course Approval Handbook (PCAH)","The CCCCO guide outlining requirements and procedures for curriculum approval.",["pcah","curr"]),
+Q("At a Bay Area college, an employer on your advisory panel asks who actually develops, reviews, approves, and maintains courses and programs. What do you tell them?",
+ "A faculty-led curriculum committee",
+ ["Chancellor’s Office staff, course by course","The employer advisory panel itself","The Admissions and Records office"],
+ "Curriculum development runs through a faculty curriculum committee. Employers shape what skills are needed, but approval flows through faculty governance and, for many items, on to the Chancellor’s Office.",
+ "Curriculum Development","The structured process for developing, reviewing, approving, and maintaining courses and programs led by a faculty curriculum committee.",["curr"]),
+Q("In the Inland Empire, a college leader says the whole campus is organizing around four pillars: clarify the path, enter the path, stay on the path, and ensure learning. Which system-wide framework is that?",
+ "Guided Pathways",
+ ["The Student Centered Funding Formula","Vision-Aligned Reporting","Matriculation"],
+ "Guided Pathways structures the student journey with those four pillars. As a RAM, framing apprenticeship as a clear, on-ramp pathway speaks the same language your college partners already use.",
+ "Guided Pathways","A system-wide framework that structures student experiences through four pillars: clarify the path, enter the path, stay on the path, and ensure learning.",["gp","v2030"])
+]},
+{id:"mod",trail:"Modality Meadow",topic:"Instruction types & modalities",qs:[
+Q("A Los Angeles manufacturer wants a customized training program for its own staff, paid for through a contract with the college. Which type of instruction is that?",
+ "Contract Education (not for credit)",
+ ["Community Education (not for credit)","Noncredit instruction","Dual enrollment"],
+ "Contract Education is customized training for an employer or organization, typically funded through a contract. Community Education, by contrast, is fee-based for personal enrichment and is not state-supported.",
+ "Contract Education","Customized training provided by a college for an employer or organization, typically funded through a contract.",["cccco"]),
+Q("A college in the Salinas Valley wants free courses that build workforce-prep skills and ESL for adults. They don’t carry degree units. Which category fits?",
+ "Noncredit instruction",
+ ["Credit instruction","Community Education","Contract Education"],
+ "Noncredit courses are free and designed for skills development, workforce preparation, ESL, and basic education. Credit awards units toward degrees, certificates, or transfer.",
+ "Noncredit Instruction","Free courses designed for skills development, workforce preparation, ESL, and basic education.",["pcah"]),
+Q("A rural Shasta County high school wants juniors to take college courses on campus under a formal partnership agreement authorized by Ed Code §76004. What is it called?",
+ "College and Career Access Pathways (CCAP)",
+ ["HyFlex modality","Community Education","Asynchronous learning"],
+ "CCAP is a dual enrollment partnership between a college and a K-12 district, with a CCAP agreement that provides structured college and career pathways. It’s a natural bridge to pre-apprenticeship.",
+ "College and Career Access Pathways (CCAP)","Dual enrollment partnerships between community colleges and K-12 districts, articulated through a CCAP agreement (Ed Code §76004), that provide structured college and career pathways for high school students.",["de","v2030"]),
+Q("Your night-shift ag apprentices have mixed needs: some can only join live online, some prefer in person, and some can only catch up later. Which modality lets each student choose how to participate?",
+ "HyFlex",
+ ["Hybrid","Synchronous only","Asynchronous only"],
+ "HyFlex lets students choose in-person, synchronous online, or asynchronous. Hybrid is different: it combines in-person and online instruction for everyone.",
+ "HyFlex Modality","Courses that allow students to choose how to participate (in-person, synchronous online, or asynchronous).",["cccco"]),
+Q("A grant-funded employer training your college runs in the Inland Empire doesn’t generate FTES and isn’t reported in MIS. Which category is it?",
+ "Not-for-Credit (NFC) instruction",
+ ["Noncredit instruction","Credit instruction","Distance education"],
+ "NFC instruction sits outside FTES and MIS reporting and is often grant-funded or externally supported. Noncredit is a separate, free, college category for skills, workforce prep, ESL, and basic education.",
+ "Not-for-Credit (NFC) Instruction","Instruction that does not generate FTES or MIS reporting; often grant-funded or externally supported.",["pcah"])
+]},
+{id:"dat",trail:"Data Ridge",topic:"Data & institutional research",qs:[
+Q("A form asks for the national classification code, developed by the U.S. Department of Education, that categorizes instructional programs across institutions. Which code is it?",
+ "CIP code",
+ ["SOC code","TOP code","CCFS code"],
+ "CIP is the federal Classification of Instructional Programs. TOP is California-specific and is being aligned with CIP; SOC classifies occupations, not programs.",
+ "CIP Code","A national classification system developed by the U.S. Department of Education to categorize instructional programs across institutions for reporting and analysis.",["curr","pcah"]),
+Q("You’re pairing an electrician apprenticeship in Fresno with labor market data. Which federally recognized six-digit code classifies the occupation itself?",
+ "SOC code",
+ ["CIP code","TOP code","COR number"],
+ "SOC (Standard Occupational Classification) classifies occupations by the work performed. It’s the bridge between a program and labor market, workforce, and reporting data.",
+ "SOC Code","A federally recognized six-digit code used to classify occupations based on the work performed for labor market, workforce, and reporting purposes.",["onet"]),
+Q("The Chancellor’s Office approval form asks for the California-specific taxonomy code used for curriculum, reporting, and program approval. Which is it?",
+ "TOP code",
+ ["CIP code","SOC code","CCFS-320"],
+ "TOP (Taxonomy of Programs) is CCC-specific and is currently being aligned with CIP for broader consistency. Expect both codes to show up in the same conversation.",
+ "TOP Code","A CCC-specific classification system used for curriculum, reporting, and program approval, currently being aligned with CIP codes for broader consistency.",["pcah","data"]),
+Q("Your regional data show one student group finishing apprenticeship-related coursework at much lower rates than their peers. What is the term for a group experiencing significantly worse outcomes?",
+ "Disproportionate Impact (DI)",
+ ["Attrition","Persistence","Headcount"],
+ "DI is the equity-analysis lens, and the measurable gap itself is the equity gap. Naming DI correctly strengthens grant narratives and Student Equity Plans.",
+ "Disproportionate Impact (DI)","Occurs when specific student groups experience significantly worse outcomes compared to others, often used in equity analysis. The measurable difference is the equity gap.",["dv","v2030"]),
+Q("A grant partner in Imperial County asks where to find free, state-supported dashboards on student and workforce outcomes across the colleges. Where do you point them?",
+ "LaunchBoard / DataVista",
+ ["NOVA","The Curriculum Inventory","Board of Trustees agendas"],
+ "These dashboards provide workforce and student outcomes data for analysis and planning. DataVista is the Chancellor’s Office’s modernized metrics platform built on LaunchBoard’s core metrics, including Student Success Metrics.",
+ "LaunchBoard / DataVista","State-supported dashboards that provide access to workforce and student outcomes data across California Community Colleges for analysis and planning.",["dv","lb","dm"]),
+Q("A college’s apprenticeship sections are missing from statewide numbers. Which system do colleges use to report student, course, and outcomes data to the Chancellor’s Office for funding, compliance, and accountability?",
+ "The Management Information System (MIS)",
+ ["The Curriculum Inventory","NOVA","CCCApply"],
+ "MIS reporting drives funding, compliance, and accountability. If a section is coded wrong or never reported, it can vanish from the data the state sees, so check coding early.",
+ "Management Information System (MIS)","The statewide reporting system used by California Community Colleges to submit student, course, and outcomes data to the Chancellor’s Office for funding, compliance, and accountability.",["mis","dm"])
+]},
+{id:"fun",trail:"Funding Falls",topic:"Enrollment, funding & metrics",qs:[
+Q("A dean asks how the state measures enrollment for funding. What is the standardized unit, calculated from total instructional hours, used to determine apportionment?",
+ "FTES (Full-Time Equivalent Student)",
+ ["Headcount","Cohort","Persistence"],
+ "FTES is the funding unit. Headcount counts individual students regardless of how many courses or units they take, so it can look very different from FTES.",
+ "FTES","A standardized unit representing student enrollment, calculated based on total instructional hours, and used to determine apportionment funding.",["scff","appor"]),
+Q("A college business office in the Sacramento area worries that waiving enrollment fees for apprentices will cost the district money. What’s the more complete picture?",
+ "Waiving fees can lead to increased state apportionment that backfills the lost local fee revenue",
+ ["The district permanently absorbs the lost fee revenue","Apportionment drops by the full amount of the waived fees","Apprentices are never eligible for fee waivers"],
+ "Fee waivers and exemptions, including for apprentices, often result in increased state apportionment to backfill the lost revenue. This is the apprenticeship funding implication you’ll explain again and again.",
+ "Fee Waiver / Fee Exemption","A policy that removes enrollment fees for eligible students (including apprentices), often resulting in increased state apportionment to backfill lost local revenue.",["appor","scff"]),
+Q("Which California funding model allocates resources based on enrollment (FTES), student equity such as low-income populations, and student success outcomes?",
+ "The Student Centered Funding Formula (SCFF)",
+ ["Basic aid","CAC Training Funds","Categorical funding"],
+ "SCFF has those three parts. Knowing it helps you speak to college finance leaders about why apprenticeship enrollment and completions matter to the college’s revenue.",
+ "Student-Centered Funding Formula","California’s funding model that allocates resources based on enrollment (FTES), student equity (e.g., low-income populations), and student success outcomes.",["scff"]),
+Q("A pre-apprenticeship in Oakland tracks actual training time in 60-minute periods, as is common in workforce and apprenticeship programs. What is that measure called?",
+ "Clock hour",
+ ["Contact hour","Credit unit","Persistence"],
+ "A clock hour is a 60-minute period measuring actual training hours. A contact hour is direct instruction time with faculty, typically in 50-minute increments for credit courses.",
+ "Clock Hour","A 60-minute instructional period used to measure actual training hours, commonly applied in workforce and apprenticeship programs.",["cccco"]),
+Q("A district reports FTES and calculates state apportionment using its primary annual financial report. Which one is it?",
+ "CCFS-320",
+ ["CCFS-321","A MIS submission","The Student Aid Index"],
+ "The CCFS-320 is the primary report documenting FTES to calculate apportionment. The CCFS-321 is the supplementary report that reconciles and finalizes prior-year FTES.",
+ "CCFS-320 / CCFS-321","CCFS-320: the primary financial report submitted by districts to document FTES and calculate state apportionment. CCFS-321: a supplementary report used to reconcile and finalize FTES data for prior fiscal years.",["appor","cffp"]),
+Q("An employer partner in Los Angeles asks your college contact for an apprentice’s grades and transcript “to confirm progress.” What law governs this request?",
+ "FERPA: education records are protected, so follow the college’s process and get proper consent",
+ ["FERPA, but it only applies to four-year universities","The MIS rules, which allow employers routine access","No law applies once the apprentice is employed"],
+ "FERPA protects the privacy of student education records at any school receiving U.S. Department of Education funds, which includes community colleges. Route progress reports through the college’s consent process rather than sharing records informally.",
+ "FERPA","The Family Educational Rights and Privacy Act (FERPA) of 1974 is a federal law protecting the privacy of student education records, applying to all schools receiving U.S. Department of Education funds.",["cccco"])
+]},
+{id:"fin",trail:"Budget Basin",topic:"Fiscal & finance",qs:[
+Q("A coastal district’s local property tax revenue exceeds what the state formula says it needs. How is a district like that classified?",
+ "Basic aid district",
+ ["Categorical district","Net apportionment district","Residual state aid district"],
+ "Basic aid districts are funded primarily by local property taxes rather than state apportionment. Their incentives around enrollment and fee waivers can differ, so ask the business office how it works locally.",
+ "Basic Aid Districts","Colleges or college districts in California funded primarily through local property taxes rather than state apportionment, occurring when local tax revenue exceeds the state’s calculated funding formula.",["cffp","scff"]),
+Q("The business office tells you your apprenticeship grant dollars are “categorical.” What does that mean for how you can spend them?",
+ "They’re restricted to specific purposes or programs tied to state or federal requirements",
+ ["They can be used for any general operating cost","They automatically roll into the General Fund","They are local property tax revenue"],
+ "Categorical funds are restricted, such as grants and special programs. The General Fund is the primary unrestricted fund for general operations.",
+ "Categorical","Funds that are restricted for specific purposes or programs, often tied to state or federal requirements (e.g., grants, special programs).",["cffp"]),
+Q("Halfway through the year, your grant needs to move dollars from a supplies line to an instructional equipment line. Which process does that?",
+ "A budget transfer",
+ ["A capital outlay","An apportionment offset","The May Revise"],
+ "A budget transfer moves funds from one account line to another within a budget while maintaining overall budget integrity. Check your grant’s allowable-expenditure rules first.",
+ "Budget Transfer","The movement of funds from one account line to another within a budget to adjust for changing needs while maintaining overall budget integrity.",["cffp"]),
+Q("Your regional colleagues are waiting on an update to the Governor’s Budget that the Department of Finance presents to the Legislature by May 14. What is it called?",
+ "The May Revise",
+ ["The Advance Apportionment","The Budget Transfer","The CCFS-321"],
+ "The May Revise updates the Governor’s Budget each year. It’s a good moment to watch for changes that could affect workforce and apprenticeship funding.",
+ "May Revise","An update to the Governor’s Budget presented by Finance to the Legislature by May 14 of each year.",["cffp"]),
+Q("A third-party training provider will teach a class that’s open to all students, and the college wants it to be eligible for apportionment if criteria are met. Which agreement is that?",
+ "An Instructional Service Agreement",
+ ["A Contract Education agreement","A budget transfer","A categorical allocation"],
+ "An Instructional Service Agreement covers third-party instruction open to all students and eligible for apportionment if specific criteria are met. Contract education, by contrast, is customized for one employer.",
+ "Instructional Service Agreement","An agreement with a third party to provide instruction which is open to all students and is eligible for apportionment if specific criteria are met.",["cffp","appor"]),
+Q("The finance office asks which object code to use for apprentices’ lab supplies. What does an object code tell you?",
+ "The type of expense or revenue, such as salaries, benefits, or supplies",
+ ["Which student cohort the expense supports","Which funding formula the district uses","Which accreditor reviewed the program"],
+ "Object codes are a standardized financial classification of the type of expense or revenue. An account line combines elements like fund, program, and object code to show exactly where money is allocated or spent.",
+ "Object Code","A standardized financial classification used in CCC accounting to categorize the type of expense or revenue (e.g., salaries, benefits, supplies).",["cffp"])
+]},
+{id:"gov",trail:"Policy Pass",topic:"Governance & policy",qs:[
+Q("Your new pathway proposal would change degree requirements at a Southern California college. Which body has primary responsibility for academic and professional matters like this?",
+ "The Academic Senate (the “10+1”)",
+ ["The President’s Cabinet","The employer advisory board","The Board of Trustees acting alone"],
+ "The “10+1” areas, including curriculum, degree requirements, and standards for student success, are where faculty through the Academic Senate have primary responsibility. Bring faculty in early.",
+ "10+1 (Academic & Professional Matters)","Areas where faculty (via the Academic Senate) have primary responsibility, including curriculum, degree requirements, educational program development, and standards for student success.",["asccc"]),
+Q("You need the body that sets policy for a community college district, approves its budgets and programs, and oversees the superintendent/president. Who is that?",
+ "The district’s Board of Trustees",
+ ["The Board of Governors","The Academic Senate","The Chancellor’s Office"],
+ "The Board of Trustees governs the district locally. The Board of Governors is the state-level body that sets policy for the whole system.",
+ "Board of Trustees","The governing body of a community college district that sets policy, approves budgets and programs, and oversees the superintendent/president in alignment with state guidance.",["co"]),
+Q("A faculty member asks where to find the detailed, step-by-step guidelines explaining how a Board Policy is carried out at the college. Where do you look?",
+ "Administrative Procedures (APs)",
+ ["Board Policies (BPs)","The Course Outline of Record","The Student Equity Plan"],
+ "Board Policies are high-level rules; Administrative Procedures are the operational guidelines for implementing them. When a process stalls, check the AP.",
+ "Administrative Procedures (APs)","Detailed operational guidelines that outline how Board Policies are implemented at the college or district level.",["co"]),
+Q("A partner asks whether “accreditation” is the same as DAS approving your apprenticeship standards. How do you explain accreditation?",
+ "A formal review by an external body (such as ACCJC) that a college meets quality standards",
+ ["A state agency approving apprenticeship standards and wage progression","A faculty committee approving a course outline","A district report documenting FTES"],
+ "Accreditation reviews the college as an institution. DAS, a separate state agency, approves and oversees Registered Apprenticeship programs.",
+ "Accreditation","A formal review process conducted by an external body (e.g., ACCJC) to ensure a college meets established standards of quality and effectiveness.",["co"]),
+Q("You want to brief the executive team, typically the President, VP of HR, CSSO, CIO, CBO, and other senior leaders, to align an apprenticeship initiative with CCCCO priorities. Which group is that?",
+ "The President’s Cabinet",
+ ["The Academic Senate","The Board of Governors","The curriculum committee"],
+ "The President’s Cabinet is the college’s executive leadership team and sets direction. A short, outcomes-focused brief there can unlock resources that faculty processes alone can’t.",
+ "President’s Cabinet","The college’s executive leadership team, led by the President, that sets direction and ensures alignment with CCCCO priorities.",["co"])
+]},
+{id:"gra",trail:"Grant Gulch",topic:"Grants",qs:[
+Q("A college wants a Chancellor’s Office grant for planning and implementation to develop and expand apprenticeship programs aligned with workforce needs. Which program fits?",
+ "California Apprenticeship Initiative (CAI)",
+ ["Women in Apprenticeship and Nontraditional Occupations (WANTO)","Employment Training Panel (ETP)","CAC Training Funds (CAC-TF)"],
+ "CAI provides planning and implementation grants to community colleges for apprenticeship programs. Watch the Chancellor’s Office apprenticeship page for new request-for-applications cycles.",
+ "California Apprenticeship Initiative (CAI)","Provides planning and implementation grants to community colleges to develop and expand apprenticeship programs aligned with workforce needs.",["cai","appr","nova"]),
+Q("A sponsor wants state funding to expand Registered Apprenticeship Programs, including new program development and innovative delivery models. Which source is administered by DAS?",
+ "Apprenticeship Innovation Funding (AIF)",
+ ["Equal Representation in Construction Apprenticeships (ERICA)","CAC Training Funds (CAC-TF)","Strong Workforce Program"],
+ "AIF supports expansion of Registered Apprenticeship Programs, including development, scaling, and innovation. Many successful programs braid AIF with CAI and other sources.",
+ "Apprenticeship Innovation Funding (AIF)","State funding that supports the expansion of Registered Apprenticeship Programs (RAPs), including new program development, scaling, and innovation in delivery models.",["aif","appr"]),
+Q("A sponsor asks which funds reimburse training costs for related supplemental instruction through the California Apprenticeship Council. What’s the answer?",
+ "CAC Training Funds (CAC-TF)",
+ ["California Opportunity Youth Apprenticeship Grant (COYA)","Workforce Innovation and Opportunity Act (WIOA)","High Road Construction Careers"],
+ "CAC-TF provides training reimbursements to support RSI for apprentices. It’s a core part of how classroom instruction gets paid for.",
+ "CAC Training Funds (CAC-TF)","Training reimbursements administered through the California Apprenticeship Council to support related supplemental instruction (RSI) for apprentices.",["das"]),
+Q("A rural county wants to connect K-12 schools, the college, and employers to build youth apprenticeship pathways. Which grant funds regional efforts like that?",
+ "California Opportunity Youth Apprenticeship Grant (COYA)",
+ ["Women in Apprenticeship and Nontraditional Occupations (WANTO)","Employment Training Panel (ETP)","Congestion Mitigation and Air Quality Improvement Program (CMAQ)"],
+ "COYA funds regional efforts to build youth apprenticeship pathways linking K-12, colleges, and employers.",
+ "California Opportunity Youth Apprenticeship Grant (COYA)","Funds regional efforts to build youth apprenticeship pathways connecting K-12, colleges, and employers.",["appr","de"]),
+Q("A manufacturing and transportation employer wants to recruit, train, and retain more women in nontraditional industries. Which funding source is built for that?",
+ "WANTO (Women in Apprenticeship and Nontraditional Occupations)",
+ ["ERICA","ETP","CAEP"],
+ "WANTO supports recruitment, training, and retention of women in nontraditional industries. ERICA is a close cousin, but it targets increasing participation of underrepresented populations in construction trades.",
+ "WANTO","Supports recruitment, training, and retention of women in nontraditional industries like construction, manufacturing, and transportation.",["dol"]),
+Q("An employer asks for funding to train its own workers, including apprentices, so it can retain them and advance their skills. Which agency provides funding directly to employers for this?",
+ "Employment Training Panel (ETP)",
+ ["Strong Workforce Program (SWP)","Learning-Aligned Employment Program (LAEP)","California Adult Education Program (CAEP)"],
+ "ETP funds employers. SWP funds community college career education programs aligned to regional labor market needs, and LAEP funds paid work-based learning aligned with students’ fields of study.",
+ "Employment Training Panel (ETP)","Provides funding to employers to train workers, including apprentices, to ensure job retention and skill advancement.",["etp"]),
+Q("Your college needs funding to develop career education programs aligned with its region’s labor market needs. Which long-standing California Community Colleges program is built for that?",
+ "Strong Workforce Program (SWP)",
+ ["Employment Training Panel (ETP)","WIOA","Community Economic Resilience Fund (CERF)"],
+ "SWP funds career education programs aligned to regional labor market needs. It’s a common funding partner for apprenticeship-related instruction and equipment.",
+ "Strong Workforce Program (SWP)","California Community Colleges funding to develop career education programs aligned with regional labor market needs.",["swp","cep","nova"])
+]},
+{id:"pla",trail:"Planning Plateau",topic:"Planning & institutional effectiveness",qs:[
+Q("You want your apprenticeship pathway reflected in a college’s long-term strategy for instructional programs and growth. Which document do you want to influence?",
+ "The Educational Master Plan (EMP)",
+ ["The Course Outline of Record","A single student’s education plan","The CCFS-320"],
+ "The EMP is the long-term strategic plan guiding instructional programs and institutional growth. If apprenticeship isn’t in it, it’s hard to get sustained resources.",
+ "Educational Master Plan (EMP)","A long-term strategic plan guiding instructional programs and institutional growth.",["co"]),
+Q("A program’s enrollment dipped. Which periodic process evaluates a program’s quality, demand, and alignment with institutional goals?",
+ "Program Review",
+ ["Accreditation","Strategic Enrollment Management","Matriculation"],
+ "Program Review is the college’s own periodic evaluation. Accreditation is an external review of the whole institution.",
+ "Program Review","A periodic evaluation of programs to assess quality, demand, and alignment with institutional goals.",["co"]),
+Q("A dean wants a comprehensive approach that aligns enrollment, scheduling, and student success strategies so apprentices can actually get the classes they need. What is it called?",
+ "Strategic Enrollment Management (SEM)",
+ ["Program Review","The Educational Master Plan","Student orientation"],
+ "SEM ties together enrollment, scheduling, and student success strategies. It’s where you push for apprentice-friendly class times.",
+ "Strategic Enrollment Management (SEM)","A comprehensive approach to aligning enrollment, scheduling, and student success strategies.",["co"]),
+Q("You’re mapping the steps an apprentice takes from related classes to an associate degree and then to a four-year degree or career. What is that structured sequence called?",
+ "A pathway",
+ ["A cohort","A matriculation process","A budget transfer"],
+ "A pathway is a structured sequence of courses leading to a credential and career or transfer outcome. Clear pathways are central to Guided Pathways.",
+ "Pathway","A structured sequence of courses leading to a credential and career or transfer outcome.",["gp"])
+]},
+{id:"stu",trail:"Support Station",topic:"Student services",qs:[
+Q("A recruit in Fresno is worried about tuition because of their residency status. Which provision lets eligible students, including undocumented students, pay in-state tuition at California community colleges?",
+ "AB 540 (Nonresident Tuition Exemption)",
+ ["CARE","Cal-GETC","The Student Aid Index"],
+ "AB 540 allows eligible students, including undocumented students, to pay in-state tuition. Connect these recruits with the college’s financial aid or admissions staff early.",
+ "AB 540","Allows eligible students (including undocumented students) to pay in-state tuition at California community colleges.",["cccco"]),
+Q("An apprentice with a documented disability needs accommodations in related-instruction classes. Which campus program provides accommodations and support services for equal access?",
+ "Disabled Student Programs and Services (DSPS)",
+ ["Extended Opportunity Programs and Services (EOPS)","A Promise Program","The Welcome Center"],
+ "DSPS provides accommodations and support for students with disabilities. EOPS offers counseling and financial support for students with economic or educational barriers.",
+ "DSPS","Provides accommodations and support services to students with disabilities to ensure equal access.",["cccco"]),
+Q("A financial aid officer says a number calculated from the FAFSA or California Dream Act Application determines aid eligibility and replaced the Expected Family Contribution. What is it?",
+ "Student Aid Index (SAI)",
+ ["Student Education Plan (SEP)","Student Success Metrics (SSM)","Student Equity Plan"],
+ "The SAI determines financial aid eligibility and replaced the EFC. Apprentices who qualify for aid may be able to combine it with fee waivers and other supports.",
+ "Student Aid Index (SAI)","A number calculated from the FAFSA or California Dream Act Application that determines a student’s financial aid eligibility (replaced Expected Family Contribution).",["cccco"]),
+Q("A counselor wants a roadmap of the courses and steps an apprentice needs to reach a credential. What is that document?",
+ "A Student Education Plan (SEP)",
+ ["A Course Outline of Record","An Educational Master Plan","A Program Review"],
+ "The SEP is the student’s roadmap to an academic or career goal. Building apprentice-specific SEPs makes the college route much clearer.",
+ "Education Plan (SEP)","A roadmap outlining courses and steps needed to achieve a student’s academic or career goal.",["gp"]),
+Q("A veteran in San Diego asks where to get benefits processing and counseling for military-connected students. Which service is that?",
+ "Veterans Services",
+ ["The Transfer Center","CalWORKs","Health and Mental Health Services"],
+ "Veterans Services supports military-connected students with benefits processing and counseling. Enrollment priority often includes veterans, which helps them get the classes they need.",
+ "Veterans Services","Provides support for military-connected students, including benefits processing and counseling.",["cccco"]),
+Q("A 19-year-old former foster youth in Los Angeles is interested in your apprenticeship pathway. Which program provides academic, financial, and personal support for current and former foster youth?",
+ "Foster Youth Success Initiatives / NextUp",
+ ["CARE","CalWORKs","California College Corps"],
+ "NextUp and related initiatives support current and former foster youth. CARE is a supplemental EOPS program for single parents receiving public assistance, and CalWORKs serves students receiving public assistance.",
+ "Foster Youth Success Initiatives / NextUp","Programs supporting current and former foster youth through academic, financial, and personal support services.",["cccco"])
+]},
+{id:"wor",trail:"Apprentice Ridge",topic:"Workforce & apprenticeship",qs:[
+Q("A sponsor in Sacramento asks which California agency approves, regulates, and oversees Registered Apprenticeship programs, including wage progression and training quality. Who is it?",
+ "The Division of Apprenticeship Standards (DAS)",
+ ["The U.S. Department of Labor","The Commission on Teacher Credentialing","ACCJC"],
+ "DAS approves and oversees Registered Apprenticeship programs in California. DOL registers programs outside state-administered systems like California’s.",
+ "Division of Apprenticeship Standards (DAS)","The California state agency responsible for approving, regulating, and overseeing Registered Apprenticeship programs within the state.",["das"]),
+Q("Several colleges and employers want one entity to hold the apprenticeship standards, ensure DAS/DOL compliance, provide technical assistance, and act as the formal sponsor. What is that role?",
+ "An apprenticeship intermediary (program sponsor)",
+ ["A workforce intermediary","A Local Education Agency","A Local Workforce Development Board"],
+ "An apprenticeship intermediary holds the standards and is the formal sponsor. A workforce intermediary connects employers, education providers, and job seekers, assisting with outreach, recruitment, placement, and supports. Different jobs.",
+ "Apprenticeship Intermediary (Program Sponsor)","An entity (such as LAUNCH) that holds and manages apprenticeship program standards, ensures compliance with DAS/DOL requirements, and provides technical assistance to participating colleges and employers.",["das","appgov"]),
+Q("In an apprenticeship, who is typically responsible for delivering the related classroom instruction and partnering with employers and sponsors?",
+ "A Local Education Agency (LEA), such as a community college district",
+ ["The Division of Apprenticeship Standards","A workforce intermediary","The apprentice’s employer"],
+ "The LEA, a community college district or other educational institution, delivers RSI and partners with sponsors and employers. This is the college’s core role in the system.",
+ "Local Education Agency (LEA)","In the apprenticeship context, a community college district or educational institution responsible for delivering Related Supplemental Instruction (RSI) and partnering with employers and sponsors.",["das","cai"]),
+Q("A new apprentice asks what the paid, hands-on part of the program is called, where skills are learned under employer supervision and hours are tracked to the approved standards.",
+ "On-the-Job Training (OJT)",
+ ["Related Supplemental Instruction (RSI)","Career Technical Education (CTE)","Contact hours"],
+ "OJT is the paid, hands-on component. RSI is the classroom or instructional component that supports it with theory and technical knowledge.",
+ "On-the-Job Training (OJT)","The paid, hands-on training component of an apprenticeship where apprentices learn skills in a real work environment under employer supervision. OJT hours are tracked and must meet requirements outlined in the approved apprenticeship standards.",["appgov"]),
+Q("A Central Coast college asks whether RSI must be delivered as credit coursework. What’s the right answer?",
+ "No. RSI may be delivered as credit, noncredit, or not-for-credit coursework aligned to the college’s curriculum",
+ ["Yes, RSI must always be credit courses","Yes, RSI must be community education","No, RSI must be delivered only by the employer"],
+ "In the CCC system, RSI can be credit, noncredit, or not-for-credit. That flexibility affects fees, funding, reporting, and how apprentices experience the college, so choose deliberately.",
+ "Related Supplemental Instruction (RSI)","The classroom or instructional component of a Registered Apprenticeship that provides the theoretical and technical knowledge supporting on-the-job training. In the CCC system, RSI may be delivered as credit, noncredit, or not-for-credit coursework.",["pcah","das"]),
+Q("An employer says, “We train new hires on the job, so we’re already an apprenticeship.” What makes a Registered Apprenticeship different?",
+ "It combines paid on-the-job learning with related classroom instruction and is formally approved and overseen by state and/or federal agencies",
+ ["It only requires classroom instruction at a college","Any employer training program with a certificate qualifies","It is a community education course for personal enrichment"],
+ "Registered Apprenticeships are formally approved and overseen, combine paid OJT with RSI, lead to industry-recognized credentials, and align with college career education pathways.",
+ "Registered Apprenticeship","A structured workforce training model that combines paid on-the-job learning with related classroom instruction, leading to industry-recognized credentials, formally approved and overseen by state and/or federal agencies.",["das","appgov"]),
+Q("You’re building a new apprenticeship for wind turbine technicians in Kern County and need detailed occupation data on skills, knowledge, and job requirements. Which U.S. Department of Labor database do you use?",
+ "O*NET",
+ ["The TOP code manual","The CCFS-320","The Curriculum Inventory"],
+ "O*NET is the DOL-sponsored occupational database. It’s commonly used to inform program design and labor market alignment.",
+ "O*NET","A national database sponsored by the U.S. Department of Labor that provides detailed information on occupations, including skills, knowledge, and job requirements.",["onet"]),
+Q("An automotive program wants third-party accreditation that shows alignment with industry standards. Which accreditor fits?",
+ "ASE",
+ ["BRN","VNPT","DCAA / DCMA"],
+ "ASE covers automotive programs. BRN approves RN programs, VNPT approves LVN programs, and DCAA/DCMA are federal compliance frameworks for certain workforce or defense-related programs.",
+ "CTE Third Party Accreditation (ASE, BRN, VNPT, DCAA/DCMA)","ASE: automotive program accreditation. BRN: California Board of Registered Nursing approval for RN programs. VNPT: approval for LVN programs. DCAA/DCMA: federal compliance frameworks for certain workforce or defense-related programs.",["cep"])
+]}
+];
+
+/* Summit capstones: cross-topic scenarios, always included in the finale */
+const CAPS=[
+Q("A small college in the Eastern Sierra wants to launch a Registered Apprenticeship for solar installers. What is the most workable first move?",
+ "Partner with an apprenticeship sponsor or intermediary whose standards DAS approves, have the college serve as the LEA for approved RSI, then braid funding such as CAI, AIF, and SWP",
+ ["Have the Board of Trustees register the program directly with DOL and skip curriculum approval","Offer the classes as Community Education and charge market-rate fees","Wait until the CCFS-320 is filed before talking to employers"],
+ "The standards and sponsor role sit with an approved sponsor or intermediary, the college delivers RSI through approved curriculum, and funding is braided across sources. Community Education isn’t state-supported, and the CCFS-320 is an after-the-fact financial report.",
+ "Launching an apprenticeship","Sponsor/intermediary holds standards (DAS approves); college acts as LEA delivering RSI; funding is braided (CAI, AIF, SWP, and others).",["das","cai","aif","swp"]),
+Q("Your regional data show women are under-represented in construction apprenticeships. Which combination best matches the need?",
+ "Document the gap with disproportionate impact data in DataVista or LaunchBoard, then pursue outreach funding such as WANTO or ERICA",
+ ["Wait for attrition data, then apply for ETP","Use only SOC codes to prove the gap, then apply for COYA","Move funds with a budget transfer to cover outreach"],
+ "DI analysis shows who is affected, and WANTO (women in nontraditional occupations) or ERICA (underrepresented populations in construction trades) fund outreach and support. COYA targets youth pathways, and ETP funds employers.",
+ "Equity data plus funding","Pair DI/equity-gap analysis (DataVista, LaunchBoard) with a matching funding stream (WANTO, ERICA).",["dv","lb","dol"]),
+Q("Your VP wants a data-backed pitch for a new CTE program in a region with strong employer demand. Which package is strongest?",
+ "SOC and O*NET for the occupation, LaunchBoard or DataVista for outcomes, and Program Review and the Educational Master Plan to show institutional alignment",
+ ["Headcount only, plus a list of employer logos","The CCFS-321, because it reconciles prior years","The Student Aid Index for every enrolled student"],
+ "A strong pitch combines labor market demand (SOC/O*NET), outcomes (LaunchBoard/DataVista), and alignment with the college’s own planning (Program Review, EMP).",
+ "Data-backed program pitch","Labor market (SOC, O*NET) + outcomes (LaunchBoard, DataVista) + institutional alignment (Program Review, EMP).",["onet","dv","lb"])
+];
+
+/* ------------------------------------------------------------------
+   Utilities and state
+------------------------------------------------------------------- */
+const $=s=>document.querySelector(s);
+const app=$("#app"), bar=$("#bar");
+const KEY="ram-quest-v1";
+const reduce=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
+const defState=()=>({name:"",vest:"#2F6F5E",prog:{},notes:{},missed:{},finaleDone:false,seen:false,mute:false});
+let S=load();
+function load(){try{const r=localStorage.getItem(KEY);if(r)return Object.assign(defState(),JSON.parse(r));}catch(e){}return defState();}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}}
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+function esc(s){return String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));}
+
+/* Light sound effects, synthesized with the Web Audio API (no audio files) */
+let AC=null;
+function tone(f,t,d,type,g,slideTo){const n=AC.currentTime+t,o=AC.createOscillator(),v=AC.createGain();o.type=type||"sine";o.frequency.setValueAtTime(f,n);if(slideTo)o.frequency.exponentialRampToValueAtTime(slideTo,n+d);v.gain.setValueAtTime(0.0001,n);v.gain.exponentialRampToValueAtTime(g||.08,n+.02);v.gain.exponentialRampToValueAtTime(0.0001,n+d);o.connect(v);v.connect(AC.destination);o.start(n);o.stop(n+d+.05);}
+function snd(k){
+  if(S.mute)return;
+  try{
+    AC=AC||new (window.AudioContext||window.webkitAudioContext)();
+    if(AC.state==="suspended")AC.resume();
+    if(k==="right"){tone(659.25,0,.14,"sine",.09);tone(880,.1,.3,"sine",.09);}
+    else if(k==="wrong"){tone(196,0,.3,"triangle",.09,130);}
+    else if(k==="climb"){[392,440,523.25,587.33,659.25,784].forEach((f,i)=>tone(f,i*.09,.22,"triangle",.07));}
+    else if(k==="steps"){for(let i=0;i<5;i++)tone(170+i*28,i*.28,.09,"square",.025);}
+    else if(k==="fanfare"){[523.25,659.25,783.99,1046.5].forEach((f,i)=>tone(f,i*.14,.3,"triangle",.08));tone(1046.5,.6,.8,"sine",.07);tone(783.99,.6,.8,"sine",.05);}
+    else if(k==="again"){tone(330,0,.18,"triangle",.07);tone(262,.16,.32,"triangle",.07);}
+  }catch(e){}
+}
+const done=()=>LEVELS.filter(l=>S.prog[l.id]&&S.prog[l.id].pass).length;
+const totalXP=()=>Object.values(S.prog).reduce((a,p)=>a+(p.best||0),0);
+const stars=n=>"★".repeat(n)+"☆".repeat(3-n);
+const allTerms=()=>{const s=new Set();LEVELS.forEach(l=>l.qs.forEach(q=>s.add(q.term)));CAPS.forEach(q=>s.add(q.term));return s;};
+function rank(){const c=done();if(S.finaleDone)return "Best RAM in the range";if(c>=10)return "Summit-ready RAM";if(c>=8)return "Lead RAM";if(c>=6)return "Senior RAM";if(c>=4)return "Pathfinder RAM";if(c>=2)return "Field RAM";return "Rookie RAM";}
+function unlocked(i){return i===0||!!(S.prog[LEVELS[i-1].id]&&S.prog[LEVELS[i-1].id].pass);}
+function summitOpen(){return done()===LEVELS.length;}
+
+/* ------------------------------------------------------------------
+   Avatar: a bighorn ram whose gear grows with your progress
+------------------------------------------------------------------- */
+function ramInner(o){
+  const vest=o.vest||S.vest, mood=o.mood||"happy", c=o.c??done(), gold=!!o.gold;
+  const fur="#D8C4A2", muz="#F2E7D2", horn=gold?"#E0AC2E":"#B58A52", ridge=gold?"#8F6511":"#7A5428";
+  const hp='<path d="M44 52 C16 36 3 76 26 90 C37 96 49 87 43 77" fill="none" stroke="'+horn+'" stroke-width="11" stroke-linecap="round"/><path d="M44 52 C16 36 3 76 26 90 C37 96 49 87 43 77" fill="none" stroke="'+ridge+'" stroke-width="11" stroke-linecap="butt" stroke-dasharray="1.6 8" opacity=".55"/>';
+  let s='<g transform="translate(0 0)">'+hp+'</g><g transform="translate(120 0) scale(-1 1)">'+hp+'</g>';
+  s+='<path d="M20 124 C20 100 38 94 60 94 C82 94 100 100 100 124Z" fill="'+fur+'"/>';
+  s+='<path d="M28 124 C28 106 42 98 60 98 C78 98 92 106 92 124Z" fill="'+vest+'"/>';
+  s+='<rect x="38" y="110" width="44" height="4" fill="#F4E04D" opacity=".9"/>';
+  s+='<ellipse cx="33" cy="66" rx="9" ry="5" transform="rotate(-25 33 66)" fill="'+fur+'"/><ellipse cx="87" cy="66" rx="9" ry="5" transform="rotate(25 87 66)" fill="'+fur+'"/>';
+  s+='<ellipse cx="60" cy="68" rx="25" ry="29" fill="'+fur+'"/><ellipse cx="60" cy="83" rx="14" ry="11" fill="'+muz+'"/>';
+  s+='<circle cx="50" cy="65" r="3.8" fill="#1a1a1a"/><circle cx="70" cy="65" r="3.8" fill="#1a1a1a"/><circle cx="51.2" cy="63.8" r="1.2" fill="#fff"/><circle cx="71.2" cy="63.8" r="1.2" fill="#fff"/>';
+  if(mood==="sad") s+='<path d="M44 57 L55 60 M76 57 L65 60" stroke="#5a3b2a" stroke-width="2" stroke-linecap="round"/><path d="M53 92 Q60 86 67 92" stroke="#5a3b2a" fill="none" stroke-width="2.2" stroke-linecap="round"/>';
+  else if(mood==="neutral") s+='<path d="M54 90 L66 90" stroke="#5a3b2a" stroke-width="2.2" stroke-linecap="round"/>';
+  else s+='<path d="M53 88 Q60 95 67 88" stroke="#5a3b2a" fill="none" stroke-width="2.2" stroke-linecap="round"/>';
+  s+='<ellipse cx="60" cy="80" rx="4.6" ry="3.1" fill="#4a3426"/>';
+  if(c>=4) s+='<circle cx="50" cy="65" r="8" fill="none" stroke="#1f2d3a" stroke-width="2.2"/><circle cx="70" cy="65" r="8" fill="none" stroke="#1f2d3a" stroke-width="2.2"/><path d="M58 65 L62 65" stroke="#1f2d3a" stroke-width="2.2"/>';
+  if(c>=2) s+='<path d="M35 52 Q60 22 85 52Z" fill="#F2B632"/><rect x="31" y="50" width="58" height="6" rx="3" fill="#E19E1B"/><rect x="56" y="31" width="8" height="19" fill="#E19E1B"/>';
+  if(c>=8) s+='<path d="M50 96 L57 114 M70 96 L63 114" stroke="#C0392B" stroke-width="2.6" stroke-linecap="round"/><rect x="52" y="111" width="16" height="9" rx="2" fill="#fff" stroke="#1f2d3a" stroke-width="1.6"/>';
+  if(c>=6) s+='<g transform="translate(80 96) rotate(12)"><rect width="22" height="26" rx="3" fill="#fff" stroke="#1f2d3a" stroke-width="2"/><rect x="6" y="-3" width="10" height="6" rx="2" fill="#1f2d3a"/><path d="M5 10h12M5 15h12M5 20h8" stroke="#7a8b99" stroke-width="2"/></g>';
+  return s;
+}
+function ram(o={},cls=""){return '<svg viewBox="0 0 120 124" class="'+cls+'" role="img" aria-label="Your bighorn ram avatar">'+ramInner(o)+'</svg>';}
+
+/* ------------------------------------------------------------------
+   Header
+------------------------------------------------------------------- */
+function renderBar(){
+  const started=S.seen;
+  const spk='<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z"/>'+(S.mute?'<path d="M17 9l5 6M22 9l-5 6"/>':'<path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/>')+'</svg>';
+  bar.innerHTML='<button class="brand" id="home" aria-label="RAM Quest home">'+ram({mood:"happy"},"")+'<span>RAM Quest</span></button>'+
+    (started?'<button class="btn small" id="bmap">Trail map</button><button class="btn small" id="bguide">Field guide</button>':'')+
+    '<button class="btn small icon" id="bsnd" aria-pressed="'+(!S.mute)+'" aria-label="Sound effects '+(S.mute?'off':'on')+'">'+spk+'</button>';
+  $("#home").onclick=()=>S.seen?go("map"):go("title");
+  if(started){$("#bmap").onclick=()=>go("map");$("#bguide").onclick=()=>go("guide");}
+  $("#bsnd").onclick=()=>{S.mute=!S.mute;save();renderBar();if(!S.mute)snd("right");};
+}
+
+/* ------------------------------------------------------------------
+   Router
+------------------------------------------------------------------- */
+let view="title", G=null, climbFrom=null;
+function go(v){view=v;render();window.scrollTo({top:0});}
+function render(){
+  renderBar();
+  if(view==="title")renderTitle();
+  else if(view==="map")renderMap();
+  else if(view==="play")renderQ();
+  else if(view==="result")renderResult();
+  else if(view==="guide")renderGuide();
+  if(view!=="play"){app.focus({preventScroll:true});}
+}
+function link(k){const l=L[k];return l?'<a href="'+l[1]+'" target="_blank" rel="noopener noreferrer">'+esc(l[0])+'</a>':"";}
+
+/* ------------------------------------------------------------------
+   Title
+------------------------------------------------------------------- */
+const VESTS=[["#2F6F5E","Pine"],["#E08A1E","Poppy"],["#2D6FB5","Pacific"],["#8E3B6B","Plum"]];
+function renderTitle(){
+  app.innerHTML='<section class="hero">'+
+   '<div class="ramwrap">'+ram({mood:"happy",c:S.seen?done():0},"bob")+'</div>'+
+   '<div><h1>Climb the California Community Colleges</h1>'+
+   '<p class="mute" style="font-size:1.1rem;margin-top:12px">You’re a Regional Apprenticeship Manager, and your avatar is a bighorn ram. Work through ten trails of real-world scenarios, from curriculum to funding to Registered Apprenticeship, then take on the summit. Wherever you work in California, these situations will sound familiar.</p>'+
+   '<div class="field"><label for="nm">Name your ram</label><input id="nm" type="text" maxlength="24" placeholder="e.g., Ramona" value="'+esc(S.name)+'" autocomplete="off"></div>'+
+   '<fieldset class="swatches field" style="margin-top:12px"><legend>Pick a safety vest</legend>'+
+   VESTS.map((v,i)=>'<label class="sw"><input type="radio" name="vest" value="'+v[0]+'" '+(S.vest===v[0]?"checked":"")+' aria-label="'+v[1]+'"><span style="background:'+v[0]+'"></span></label>').join("")+
+   '</fieldset>'+
+   '<div class="row" style="margin-top:20px"><button class="btn primary" id="start">'+(S.seen?"Continue climbing":"Start the climb")+'</button>'+
+   (S.seen?'<button class="btn" id="reset">Reset progress</button><span id="rc"></span>':'')+'</div>'+
+   '<p class="note">Built from The Apprenticeship Manager’s eGuide (LAUNCH Apprenticeship Network, draft). These are practice scenarios. Always confirm current rules with your college, your district, and the Chancellor’s Office.</p>'+
+   '</div></section>';
+  document.querySelectorAll('input[name=vest]').forEach(r=>r.onchange=()=>{S.vest=r.value;save();$(".ramwrap").innerHTML=ram({mood:"happy",c:S.seen?done():0},"bob");renderBar();});
+  $("#start").onclick=()=>{S.name=$("#nm").value.trim();S.seen=true;save();go("map");};
+  if(S.seen){$("#reset").onclick=()=>{$("#rc").innerHTML='<span class="confirm">Erase all progress? <button class="btn small" id="yes">Yes, reset</button><button class="btn small" id="no">Keep it</button></span>';$("#yes").onclick=()=>{const v=S.vest;S=defState();S.vest=v;save();go("title");};$("#no").onclick=()=>{$("#rc").innerHTML="";};$("#no").focus();};}
+}
+
+/* ------------------------------------------------------------------
+   Trail map
+------------------------------------------------------------------- */
+function renderMap(){
+  const n=LEVELS.length+1, stepY=96, W=360, H=70+stepY*(n-1)+70;
+  const pts=Array.from({length:n},(_,i)=>({x:i%2?262:98,y:H-70-i*stepY}));
+  let segs="";
+  for(let i=0;i<n-1;i++){const a=pts[i],b=pts[i+1],m=(a.y+b.y)/2;const d=S.prog[LEVELS[i].id]&&S.prog[LEVELS[i].id].pass;
+    segs+='<path class="seg'+(d?" done":"")+'" d="M'+a.x+' '+a.y+' C'+a.x+' '+m+' '+b.x+' '+m+' '+b.x+' '+b.y+'"/>';}
+  let nodes="", cur=-1;
+  for(let i=0;i<LEVELS.length;i++){if(unlocked(i)&&!(S.prog[LEVELS[i].id]&&S.prog[LEVELS[i].id].pass)){cur=i;break;}}
+  if(cur<0)cur=summitOpen()&&!S.finaleDone?LEVELS.length:LEVELS.length;
+  for(let i=0;i<n;i++){
+    const isS=i===LEVELS.length, p=pts[i], left=p.x<180;
+    const lv=isS?null:LEVELS[i];
+    const pr=isS?(S.finaleDone?{stars:3,pass:true}:null):S.prog[lv.id];
+    const open=isS?summitOpen():unlocked(i);
+    const dn=pr&&pr.pass;
+    const cls="node"+(dn?" done":"")+(!open?" locked":"");
+    const tx=left?p.x+36:p.x-36, anc=left?"start":"end";
+    const name=isS?"Summit showdown":lv.trail, topic=isS?"Mixed scenarios from every trail":lv.topic;
+    const sub=dn?'<text class="t3" x="'+tx+'" y="'+(p.y+30)+'" text-anchor="'+anc+'">'+stars(pr.stars||0)+'</text>':(!open?'<text class="t2" x="'+tx+'" y="'+(p.y+30)+'" text-anchor="'+anc+'">Finish the trail below to unlock</text>':"");
+    nodes+='<g class="'+cls+'" tabindex="0" role="button" aria-disabled="'+(!open)+'" aria-label="'+esc(name)+(dn?", completed":(open?", open":", locked"))+'" data-i="'+i+'">'+
+      '<circle class="n" cx="'+p.x+'" cy="'+p.y+'" r="'+(isS?28:24)+'"/>'+
+      '<text class="num" x="'+p.x+'" y="'+p.y+'">'+(isS?"★":(dn?"✓":(i+1)))+'</text>'+
+      '<text class="t1" x="'+tx+'" y="'+(p.y-6)+'" text-anchor="'+anc+'">'+esc(name)+'</text>'+
+      '<text class="t2" x="'+tx+'" y="'+(p.y+11)+'" text-anchor="'+anc+'">'+esc(topic)+'</text>'+sub+'</g>';
+  }
+  const mp=i=>{const p=pts[Math.min(i,n-1)];return {x:p.x+(p.x<180?-92:34),y:p.y-30};};
+  const cp=mp(cur), ax=cp.x, ay=cp.y;
+  const marker='<svg x="'+ax+'" y="'+ay+'" width="60" height="62" viewBox="0 0 120 124" class="bob">'+ramInner({mood:"happy"})+'</svg>';
+  const t=allTerms().size, got=Object.keys(S.notes).length;
+  app.innerHTML='<section><div class="mapintro"><div><h2>'+(S.name?esc(S.name)+", ":"")+'pick your trail</h2><p class="mute" style="margin:6px 0 0">'+rank()+'. Pass a trail with 60% or better to unlock the next one.</p></div>'+
+    '<div class="stats"><span class="chip">'+done()+' of '+LEVELS.length+' trails</span><span class="chip">'+totalXP()+' points</span><span class="chip">'+got+' of '+t+' field notes</span></div></div>'+
+    '<svg class="map" viewBox="0 0 '+W+' '+H+'" role="group" aria-label="Trail map with eleven stops, climbing from the bottom">'+segs+nodes+marker+'</svg></section>';
+  document.querySelectorAll(".map .node").forEach(g=>{
+    const act=()=>{const i=+g.dataset.i;const isS=i===LEVELS.length;if(isS?!summitOpen():!unlocked(i))return;startLevel(isS?"summit":LEVELS[i].id);};
+    g.onclick=act;g.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();act();}};
+  });
+  const m=document.querySelector(".map .bob");
+  if(m){
+    if(climbFrom!==null&&climbFrom<cur&&!reduce&&m.animate){const a=mp(climbFrom);m.animate([{transform:"translate("+(a.x-ax)+"px,"+(a.y-ay)+"px)"},{transform:"translate(0px,0px)"}],{duration:1500,easing:"ease-in-out"});snd("steps");}
+    climbFrom=null;
+    if(m.scrollIntoView)setTimeout(()=>m.scrollIntoView({block:"center",behavior:reduce?"auto":"smooth"}),60);
+  }
+}
+
+/* ------------------------------------------------------------------
+   Play
+------------------------------------------------------------------- */
+function buildSummit(){
+  const pool=[];LEVELS.forEach(l=>l.qs.forEach((q,i)=>pool.push(Object.assign({},q,{id:l.id+"-"+i}))));
+  const missed=shuffle(pool.filter(q=>S.missed[q.id])), rest=shuffle(pool.filter(q=>!S.missed[q.id]));
+  const pick=missed.concat(rest).slice(0,7);
+  return shuffle(CAPS.map((q,i)=>Object.assign({},q,{id:"cap-"+i})).concat(pick));
+}
+function startLevel(id){
+  let qs,name,topic;
+  if(id==="summit"){qs=buildSummit();name="Summit showdown";topic="Mixed scenarios from every trail";}
+  else{const l=LEVELS.find(x=>x.id===id);qs=l.qs.map((q,i)=>Object.assign({},q,{id:l.id+"-"+i}));name=l.trail;topic=l.topic;}
+  climbFrom=null;G={id,name,topic,qs,i:0,correct:0,streak:0,score:0,hint:false,res:[],answered:false};
+  prep();go("play");
+}
+function prep(){const q=G.qs[G.i];G.opts=shuffle([{t:q.ok,ok:true}].concat(q.bad.map(t=>({t,ok:false}))));G.answered=false;G.gone=[];G.mood="neutral";G.picked=-1;G.last=null;}
+function renderQ(){
+  const q=G.qs[G.i];
+  const dots=G.qs.map((_,k)=>'<span class="dot '+(k<G.res.length?(G.res[k]?"ok":"no"):(k===G.i?"now":""))+'"></span>').join("");
+  const letters="ABCD";
+  const opts=G.opts.map((o,k)=>{
+    let c="opt";
+    if(G.answered){if(o.ok)c+=" ok";else if(k===G.picked)c+=" bad";}
+    if(G.gone.includes(k))c+=" gone";
+    return '<button class="'+c+'" data-k="'+k+'" '+((G.answered||G.gone.includes(k))?"disabled":"")+'><span class="l">'+letters[k]+'</span><span>'+esc(o.t)+'</span></button>';
+  }).join("");
+  let fb="";
+  if(G.answered){
+    const ok=G.res[G.res.length-1];
+    fb='<div class="fb '+(ok?"ok":"bad")+'" role="status" aria-live="polite"><h3>'+(ok?"Right on the trail. ":"Not quite. ")+'<span class="pts">'+(ok?"+"+G.last:"")+'</span></h3>'+
+      '<p>'+esc(q.why)+'</p>'+
+      '<div class="fnote"><b>Field note: '+esc(q.term)+'.</b> '+esc(q.def)+'</div>'+
+      (q.links.length?'<div class="links">'+q.links.map(link).join("")+'</div>':"")+
+      '<button class="btn gold" id="next">'+(G.i+1<G.qs.length?"Next scenario":"See results")+'</button></div>';
+  }
+  const hintBtn=(!G.answered&&!G.hint)?'<button class="btn small" id="hint">Trail tip: remove two wrong answers (half points)</button>':"";
+  app.innerHTML='<section class="play"><div class="ramcol"><div id="ramhold" class="'+(G.answered&&G.res[G.res.length-1]&&!reduce?"hop":"")+'">'+ram({mood:G.mood},"")+'</div>'+
+    '<div class="meter"><span>Streak '+G.streak+'</span><span>·</span><span>'+G.score+' pts</span></div></div>'+
+    '<div><div class="row" style="justify-content:space-between"><h2 style="font-size:1.25rem">'+esc(G.name)+'</h2><span class="mute" style="font-size:.9rem">Scenario '+(G.i+1)+' of '+G.qs.length+'</span></div>'+
+    '<div class="dots" aria-hidden="true">'+dots+'</div>'+
+    '<div class="card"><p class="q" id="qtext">'+esc(q.q)+'</p><div class="opts" role="group" aria-labelledby="qtext">'+opts+'</div>'+(hintBtn?'<div style="margin-top:12px">'+hintBtn+'</div>':"")+'</div>'+fb+'</div></section>';
+  document.querySelectorAll(".opt").forEach(b=>b.onclick=()=>pick(+b.dataset.k));
+  const h=$("#hint");if(h)h.onclick=()=>{G.hint=true;const wr=shuffle(G.opts.map((o,k)=>o.ok?-1:k).filter(k=>k>=0)).slice(0,2);G.gone=wr;renderQ();};
+  const nx=$("#next");if(nx){nx.onclick=next;nx.focus({preventScroll:false});}
+}
+function pick(k){
+  if(G.answered)return;
+  const q=G.qs[G.i], ok=G.opts[k].ok;
+  G.answered=true;G.picked=k;G.res.push(ok);
+  if(ok){G.correct++;G.streak++;const bonus=10*Math.min(G.streak-1,4);const pts=G.gone.length?50:100+bonus;G.score+=pts;G.last=pts;G.mood="happy";delete S.missed[q.id];}
+  else{G.streak=0;G.mood="sad";S.missed[q.id]=1;}
+  S.notes[q.term]=1;save();snd(ok?"right":"wrong");renderQ();
+  const fb=document.querySelector(".fb");if(fb&&fb.scrollIntoView)fb.scrollIntoView({block:"nearest",behavior:reduce?"auto":"smooth"});
+}
+function next(){
+  if(G.i+1<G.qs.length){G.i++;G.hint=false;prep();renderQ();window.scrollTo({top:0});}
+  else finish();
+}
+function finish(){
+  const pct=G.correct/G.qs.length;
+  const st=pct>=1?3:pct>=.8?2:pct>=.6?1:0, pass=pct>=.6;
+  const prev=S.prog[G.id]||{};
+  const first=!prev.pass&&pass;
+  S.prog[G.id]={best:Math.max(prev.best||0,G.score),stars:Math.max(prev.stars||0,st),pass:!!(prev.pass||pass)};
+  if(G.id==="summit"&&pass){S.finaleDone=true;}
+  G.stars=st;G.pass=pass;G.first=first;G.pct=pct;
+  if(pass){if(G.id==="summit")snd("fanfare");else{snd("climb");if(first)climbFrom=LEVELS.findIndex(l=>l.id===G.id);}}else snd("again");
+  save();go("result");
+}
+
+/* ------------------------------------------------------------------
+   Result
+------------------------------------------------------------------- */
+const GEAR={2:"a hard hat",4:"data-nerd glasses",6:"a clipboard",8:"a lanyard badge",10:"golden horns"};
+function renderResult(){
+  const isS=G.id==="summit";
+  const c=done();
+  let head,sub;
+  if(isS&&G.pass){head=(S.name?esc(S.name)+" is the ":"You are the ")+"best RAM in the range";sub="You made it through every trail and the summit. Keep this knowledge handy the next time a college, employer, or funder asks a question you now know how to answer.";}
+  else if(G.pass){head=G.stars===3?"Flawless climb":"Trail cleared";sub=G.first&&!isS&&c<LEVELS.length?"The next trail is open.":"";}
+  else{head="Not yet";sub="You need at least 60% to move on. Each miss is saved, and the field guide has links for every concept. Try the trail again.";}
+  const gearNow=G.first&&GEAR[c]?"<p class='pts'>New gear unlocked: "+GEAR[c]+".</p>":"";
+  const idx=LEVELS.findIndex(l=>l.id===G.id);
+  const hasNext=!isS&&G.pass&&idx<LEVELS.length-1;
+  const toSummit=!isS&&G.pass&&idx===LEVELS.length-1;
+  app.innerHTML='<section class="result"><div class="ramwrap">'+ram({mood:G.pass?"happy":"sad",gold:S.finaleDone},G.pass&&!reduce?"hop":"")+'</div>'+
+    '<h2 class="bigtitle">'+head+'</h2><div class="stars" aria-label="'+G.stars+' of 3 stars">'+stars(G.stars)+'</div>'+
+    '<p style="margin-top:8px"><b>'+G.correct+' of '+G.qs.length+'</b> correct · <b>'+G.score+'</b> points on '+esc(G.name)+'</p>'+
+    '<p class="mute" style="max-width:520px;margin:0 auto 12px">'+sub+'</p>'+gearNow+
+    '<div class="row" style="justify-content:center;margin-top:14px">'+
+    (hasNext?'<button class="btn primary" id="nx">Next trail: '+esc(LEVELS[idx+1].trail)+'</button>':"")+
+    (toSummit?'<button class="btn gold" id="sm">Take on the summit</button>':"")+
+    (!G.pass?'<button class="btn primary" id="rt">Try again</button>':'<button class="btn" id="rt">Replay for a better score</button>')+
+    '<button class="btn" id="mp">Trail map</button><button class="btn" id="gd">Field guide</button></div></section>';
+  const f=(id,fn)=>{const e=$("#"+id);if(e)e.onclick=fn;};
+  f("nx",()=>startLevel(LEVELS[idx+1].id));f("sm",()=>startLevel("summit"));f("rt",()=>startLevel(G.id));f("mp",()=>go("map"));f("gd",()=>go("guide"));
+}
+
+/* ------------------------------------------------------------------
+   Field guide + resource shelf
+------------------------------------------------------------------- */
+function renderGuide(){
+  const total=allTerms().size, got=Object.keys(S.notes).length;
+  let h='<section><div class="mapintro"><div><h2>Field guide</h2><p class="mute" style="margin:6px 0 0">Every scenario you answer adds a field note. '+got+' of '+total+' collected.</p></div></div>';
+  h+='<h3 class="sec">Chancellor’s Office resource shelf</h3><div class="links">'+
+    ["co","curr","pcah","gp","v2030","de","data","dv","dm","lb","mis","scff","appor","cffp","cai","appr","swp","caep","cep","nova"].map(link).join("")+'</div>';
+  h+='<h3 class="sec">Partner agencies and tools</h3><div class="links">'+["das","aif","appgov","dol","etp","cwdb","onet","asccc"].map(link).join("")+'</div>';
+  LEVELS.forEach(l=>{
+    h+='<h3 class="sec">'+esc(l.trail)+' <span class="mute" style="font-weight:500;font-size:.95rem">'+esc(l.topic)+'</span></h3><div class="grid2">';
+    l.qs.forEach(q=>{
+      if(S.notes[q.term]) h+='<div class="gnote"><b>'+esc(q.term)+'</b><p style="margin:6px 0 8px;font-size:.95rem">'+esc(q.def)+'</p><div class="links" style="margin:0">'+q.links.map(link).join("")+'</div></div>';
+      else h+='<div class="gnote lock">A locked note. Answer its scenario on this trail to reveal it.</div>';
+    });
+    h+='</div>';
+  });
+  h+='<h3 class="sec">Summit capstones</h3><div class="grid2">';
+  CAPS.forEach(q=>{h+=S.notes[q.term]?'<div class="gnote"><b>'+esc(q.term)+'</b><p style="margin:6px 0 8px;font-size:.95rem">'+esc(q.def)+'</p><div class="links" style="margin:0">'+q.links.map(link).join("")+'</div></div>':'<div class="gnote lock">Unlocked at the summit.</div>';});
+  h+='</div><p class="note">Links open the Chancellor’s Office and partner sites in a new tab. Pages move around, so if one has changed, search the site for the term.</p></section>';
+  app.innerHTML=h;
+}
+
+render();
+</script>
+</body>
+</html>
