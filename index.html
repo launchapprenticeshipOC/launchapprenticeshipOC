@@ -1,3 +1,4 @@
+<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -163,6 +164,7 @@ var ICONS={
  das:ic('<rect x="5" y="4.5" width="14" height="16.5" rx="2"/><path d="M9 4.5V3.5h6v1"/><path d="M8.8 13l2.3 2.3 4.2-4.6"/>'),
  list:ic('<path d="M9 7h11M9 12h11M9 17h11"/><circle cx="4.8" cy="7" r="1"/><circle cx="4.8" cy="12" r="1"/><circle cx="4.8" cy="17" r="1"/>'),
  book:ic('<path d="M4 5.5A2 2 0 0 1 6 4h13v14H6a2 2 0 0 0-2 2z"/><path d="M4 20a2 2 0 0 0 2 2h13"/>'),
+ chart:ic('<path d="M3 20h18"/><path d="M6 20v-6M11 20V6M16 20v-9M21 20v-4"/>'),
  clock:ic('<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>')
 };
 var CHAIN=[["das","Standards"],["list","Competencies"],["book","Courses"],["clock","Hours"]];
@@ -170,9 +172,9 @@ var TOOLS=[
 {id:"mapper",group:"Saddleback",tile:"t0",title:"Saddleback Course Mapper",
  blurb:"Map automotive courses to occupations and competencies, and see how program hours change.",
  desc:"Maps Saddleback's automotive courses to occupations and competencies, and shows how program hours change when you swap courses or change which occupation counts a course.",
- path:"Saddleback/AutomotiveAIXR/",asof:"Data as of November 16, 2026",
- views:[["Live view","Skill groups beside an animated Sankey chart that redraws on every change."],["Course mapper","The same editing with a full panel of totals and a course ledger."],["Sankey flow","The chart at full size, with a competency list for the selected node."],["Modules","The program's modules, Mod 2 to Mod 4, with each course and its hours."],["Competencies","Set the course for each competency, or tick several and apply a course to all."]],
- data:'<h3>Expected columns</h3><div class="codes"><code>Occupation</code><code>Occupational Skills</code><code>Competency #</code><code>Competency</code><code>Course</code></div><p>A and B courses are separate, such as <code class="c">AUTO 104A</code> and <code class="c">AUTO 104B</code>. <code class="c">N/A - On-the-Job Training</code> marks a competency taught on the job.</p><h3>How it counts</h3><ul><li>Skill groups stay with their occupation.</li><li>A course counts once, under the occupation you assign it to. Unassigned courses are not counted.</li><li>Hours are units times 18.</li></ul><h3>Exports</h3><p>A sheet CSV in the sheet\'s five columns, and a course list CSV with the CID form\'s fields.</p>'},
+ path:"Saddleback/AutomotiveAIXR/",asof:"Data as of November 18, 2026",
+ views:[["Live view","Skill groups beside an animated Sankey chart that redraws on every change."],["Course mapper","The same editing with a full panel of totals and a course ledger."],["Sankey flow","The chart at full size, with a competency list for the selected node."],["Modules","The program's modules, Mod 2 to Mod 4, with each course and its hours."],["Competencies","Set the course for each competency, or tick several and apply a course to all."],["CID form","The Curriculum Identification Form, filled in from the counted courses and ready to print or save as PDF."]],
+ data:'<h3>Expected columns</h3><div class="codes"><code>Occupation</code><code>Occupational Skills</code><code>Competency #</code><code>Competency</code><code>Course</code></div><p>A and B courses are separate, such as <code class="c">AUTO 104A</code> and <code class="c">AUTO 104B</code>. <code class="c">N/A - On-the-Job Training</code> marks a competency taught on the job.</p><h3>How it counts</h3><ul><li>Skill groups stay with their occupation.</li><li>A course counts once, under the occupation you assign it to. Unassigned courses are not counted.</li><li>Hours are units times 18.</li></ul><h3>Exports</h3><p>A sheet CSV in the sheet\'s five columns, and a course list CSV with module, course code, title, occupation, and hours, sorted by module.</p>'},
 {id:"prodtech",group:"Saddleback",tile:"t1",title:"Production Technician Pathway Planner",
  blurb:"Plan course pathways for the Production Technician apprenticeship at Saddleback.",
  desc:"Plans course pathways for the Production Technician apprenticeship at Saddleback, checked against the standards' competencies.",
@@ -186,15 +188,21 @@ var TOOLS=[
  views:[["Overview","A grid of occupations by colleges, with program counts and dots for the types present."],["By occupation","Each standard's DAS number, O*NET and RAPIDS codes, status, and LEA colleges, with programs by college."],["By college","Everything one college offers, grouped by LAUNCH occupation."],["Template mode","Load a Smartsheet CSV for another pathway, then set the title and focus occupation."]],
  data:'<h3>Expected columns</h3><div class="codes"><code>College</code><code>Pathway</code><code>Control Number</code><code>Program</code><code>Award</code><code>Units</code><code>LAUNCH Standard</code><code>O*NET Code</code><code>RAPIDS Code</code><code>Occupation</code></div><h3>Optional</h3><div class="codes"><code>Relationship</code><code>Standard Status</code><code>Standard LEAs</code><code>Occupation Note</code></div><p>Rows with a blank <code class="c">Occupation</code> are left out. Fill the three standard columns once per occupation, on its first row. Relationship is Nearest match, Feeder, or Pending COCI.</p>'},
 {id:"das",group:"Regional",tile:"t3",title:"DAS Approved Standards",
- blurb:"Browse the LAUNCH apprenticeship standards by program, occupation, and LEA college.",
- desc:"Browses the LAUNCH apprenticeship standards by program, occupation, and LEA college.",
+ blurb:"Browse the LAUNCH apprenticeship standards by program and by occupation, with each standard's LEA colleges.",
+ desc:"Browses the LAUNCH apprenticeship standards by program and by occupation, with each standard's LEA colleges.",
  path:"DASapprovedStandards/",asof:"Data as of October 28, 2026; healthcare statuses November 24",
- views:[["Overview","One tile per program, grouped by sector, with its DAS file number and a status bar."],["By program","Each occupation with O*NET and RAPIDS codes, status, progress, and LEA colleges."],["By LEA college","Every occupation a college is an LEA for."],["Search and filter","By occupation, code, DAS number, or college, and by status."]],
- data:'<h3>Built from</h3><p>The LAUNCH Standards sheet in Smartsheet.</p>'}
+ views:[["Overview","One tile per program, grouped by sector, with its DAS file number and a status bar."],["By program","Each occupation with O*NET and RAPIDS codes, status, progress, and LEA colleges."],["By occupation","Every occupation in alphabetical order, with the programs that include it and their LEA colleges."],["Search and filter","By occupation, code, DAS number, or college, and by status."]],
+ data:'<h3>Built from</h3><p>The LAUNCH Standards sheet in Smartsheet.</p>'},
+{id:"cai",group:"Statewide",tile:"t0",title:"Statewide CAI Awards Tracker",
+ blurb:"Track California Apprenticeship Initiative applications and awards by region, college, and fiscal year.",
+ desc:"Tracks California Apprenticeship Initiative applications and awards for fiscal years 2021-22 through 2026-27, including the October 30, 2026 award round.",
+ path:"CAIAwardsTracker/",asof:"Includes the October 30, 2026 award round",
+ views:[["Filters","Region, college or institution, fiscal year, outcome, award type, program type, and a search box. An Orange County only switch and a reset button."],["Awarded by fiscal year","Funded dollars by year, split by region."],["Awarded by region","Funded dollars split by award type. Click a region to see its colleges."],["All applications","Every application in a paged list, with its outcome and any notes."],["How outcomes are counted","A short explanation of funded, funded in a later round, and ineligible applications, and how the funding rate is figured."]],
+ data:'<h3>Built from</h3><p>California Apprenticeship Initiative applications and awards, fiscal years 2021-22 through 2026-27. Part of the Statewide Apprenticeship Data Toolkit.</p><h3>How it counts</h3><ul><li>Dollar totals use only funded rows.</li><li>An application not funded in one round but funded in a later round shows as Funded, with a note, and is left out of the totals so the award is not counted twice.</li><li>Applications that were previously funded are left out of the funding rate.</li></ul>'}
 ];
-var GROUPS=[["Saddleback","Saddleback College"],["Regional","Regional pathways and standards"]];
+var GROUPS=[["Saddleback","Saddleback College"],["Regional","Regional pathways and standards"],["Statewide","Statewide data"]];
 var S={f:"All",q:"",sel:"mapper",tab:"inside",r:"data"};
-var ICONKEY={mapper:"mapper",prodtech:"prodtech",chw:"chw",das:"das"};
+var ICONKEY={mapper:"mapper",prodtech:"prodtech",chw:"chw",das:"das",cai:"chart"};
 function $(i){return document.getElementById(i)}
 function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;")}
 function url(t){return BASE+t.path+"index.html"}
@@ -238,7 +246,7 @@ function detail(rows){
   if(!t){$("detail").innerHTML='<div class="db"><p style="color:var(--muted)">Select a tool to see what it does.</p></div>';return}
   S.sel=t.id;
   var inside='<p>'+esc(t.desc)+'</p><ul>'+t.views.map(function(v){return '<li><b>'+esc(v[0])+'</b> '+esc(v[1])+'</li>'}).join("")+'</ul>';
-  $("detail").innerHTML='<div class="dh"><span class="ico '+t.tile+'">'+ICONS[ICONKEY[t.id]]+'</span><div><div class="g">'+(t.group==="Saddleback"?"Saddleback College":"Regional pathways and standards")+'</div><h2>'+esc(t.title)+'</h2><div class="meta"><code>'+esc(t.path)+'</code><span>'+esc(t.asof)+'</span></div></div></div>'
+  $("detail").innerHTML='<div class="dh"><span class="ico '+t.tile+'">'+ICONS[ICONKEY[t.id]]+'</span><div><div class="g">'+GROUPS.filter(function(g){return g[0]===t.group})[0][1]+'</div><h2>'+esc(t.title)+'</h2><div class="meta"><code>'+esc(t.path)+'</code><span>'+esc(t.asof)+'</span></div></div></div>'
    +'<div class="segwrap"><div class="seg" role="tablist"><button type="button" role="tab" data-t="inside" aria-selected="'+(S.tab==="inside")+'">What is inside</button><button type="button" role="tab" data-t="data" aria-selected="'+(S.tab==="data")+'">Data</button></div></div>'
    +'<div class="db">'+(S.tab==="inside"?inside:t.data)+'</div>'
    +'<div class="da"><a class="open" href="'+url(t)+'">Open the tool</a></div>';
@@ -252,7 +260,7 @@ function refPanel(){
      +'<tr><td><b>CHW and Allied Health Pathways</b></td><td><div class="codes"><code>College</code><code>Pathway</code><code>Control Number</code><code>Program</code><code>Award</code><code>Units</code><code>LAUNCH Standard</code><code>O*NET Code</code><code>RAPIDS Code</code><code>Occupation</code></div></td></tr>'
      +'</tbody></table></div>';
   }else if(S.r==="layout"){
-    h='<pre>launchapprenticeshipOC/\n├── index.html                    this page\n├── README.md\n├── Saddleback/\n│   ├── AutomotiveAIXR/\n│   │   └── index.html            Saddleback Course Mapper\n│   └── ProductionTech/\n│       └── StarfishSG/\n│           └── index.html        Production Technician pathway planner\n├── CHWPathways/\n│   └── index.html                CHW and allied health pathways\n└── DASapprovedStandards/\n    └── index.html                LAUNCH apprenticeship standards</pre>';
+    h='<pre>launchapprenticeshipOC/\n├── index.html                    this page\n├── README.md\n├── Saddleback/\n│   ├── AutomotiveAIXR/\n│   │   └── index.html            Saddleback Course Mapper\n│   └── ProductionTech/\n│       └── StarfishSG/\n│           └── index.html        Production Technician pathway planner\n├── CHWPathways/\n│   └── index.html                CHW and allied health pathways\n├── DASapprovedStandards/\n│   └── index.html                LAUNCH apprenticeship standards\n└── CAIAwardsTracker/\n    └── index.html                Statewide CAI awards tracker</pre>';
   }else{
     h='<p>All tools follow the LAUNCH design board. Orange and sky are used as fills, not as text on white. This page uses a lighter, softer treatment of the same palette.</p><div class="swatches">'
      +[["LAUNCH Sky","#29AAE1"],["LAUNCH Blue","#247EB2"],["LAUNCH Deep Blue","#1F4171"],["CCC Navy","#032F6E"],["LAUNCH Orange","#FAAB1A"],["CCC Gold","#FCB501"]].map(function(c){return '<div class="sw"><i style="background:'+c[1]+'"></i><div><b>'+c[0]+'</b><span>'+c[1]+'</span></div></div>'}).join("")+'</div>';
