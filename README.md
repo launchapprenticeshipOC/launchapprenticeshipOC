@@ -1,3 +1,4 @@
+[README_v3.md](https://github.com/user-attachments/files/36191049/README_v3.md)
 # LAUNCH Apprenticeship OC: Mapping Tools
 
 **Live site:** https://launchapprenticeshipoc.github.io/launchapprenticeshipOC/
@@ -14,7 +15,8 @@ Live pages are published with GitHub Pages at `https://launchapprenticeshipoc.gi
 |---|---|---|
 | Saddleback Course Mapper | [`Saddleback/AutomotiveAIXR/`](https://launchapprenticeshipoc.github.io/launchapprenticeshipOC/Saddleback/AutomotiveAIXR/index.html) | Maps Saddleback's automotive courses to occupations and competencies, and shows how program hours change when you swap courses or change which occupation counts a course. |
 | CHW and Allied Health Pathways | [`CHWPathways/`](https://launchapprenticeshipoc.github.io/launchapprenticeshipOC/CHWPathways/index.html) | Matches Orange County college programs to the Community Health Worker standard and related allied health and behavioral health standards. |
-| DAS Approved Standards | [`DASapprovedStandards/`](https://launchapprenticeshipoc.github.io/launchapprenticeshipOC/DASapprovedStandards/index.html) | Browses the LAUNCH apprenticeship standards by program, occupation, and LEA college. |
+| DAS Approved Standards | [`DASapprovedStandards/`](https://launchapprenticeshipoc.github.io/launchapprenticeshipOC/DASapprovedStandards/index.html) | Browses the LAUNCH apprenticeship standards by program and by occupation, with each standard's LEA colleges. |
+| Statewide CAI Awards Tracker | [`CAIAwardsTracker/`](https://launchapprenticeshipoc.github.io/launchapprenticeshipOC/CAIAwardsTracker/index.html) | Tracks California Apprenticeship Initiative applications and awards by region, college, and fiscal year. |
 | Production Technician Pathway Planner | [`Saddleback/ProductionTech/StarfishSG/`](https://launchapprenticeshipoc.github.io/launchapprenticeshipOC/Saddleback/ProductionTech/StarfishSG/index.html) | Plans course pathways for the Production Technician apprenticeship at Saddleback, checked against the standards' competencies. |
 
 ## Repo layout
@@ -31,8 +33,10 @@ launchapprenticeshipOC/
 │           └── index.html        Production Technician pathway planner
 ├── CHWPathways/
 │   └── index.html                CHW and allied health pathways
-└── DASapprovedStandards/
-    └── index.html                LAUNCH apprenticeship standards
+├── DASapprovedStandards/
+│   └── index.html                LAUNCH apprenticeship standards
+└── CAIAwardsTracker/
+    └── index.html                Statewide CAI awards tracker
 ```
 
 ## Saddleback Course Mapper
@@ -46,6 +50,7 @@ Tabs:
 - **Sankey flow:** the chart at full size, with a competency list for the selected node. The last column shows which occupation counts each course.
 - **Modules:** the program's modules, Mod 2 to Mod 4, with each course, its hours, and the occupation that counts it.
 - **Competencies:** set the course for each competency on its own, or tick several and apply a course to all of them.
+- **CID form:** the Curriculum Identification Form, filled in from the counted courses in module order, with editable fields. Print it or save it as a PDF.
 
 How it counts:
 
@@ -58,7 +63,7 @@ How it counts:
 Exports:
 
 - **Sheet CSV** keeps the sheet's five columns, with the revised course for each competency.
-- **Course list CSV** has the fields of the Curriculum Identification Form: course code, title, occupation, and total course hours.
+- **Course list CSV** has the module, course code, title, occupation, and total course hours, sorted by module and then course number.
 
 ## CHW and Allied Health Pathways
 
@@ -77,10 +82,20 @@ A browsable view of the LAUNCH apprenticeship standards.
 
 - **Overview:** one tile per program, grouped by sector, with its DAS file number and a status bar.
 - **By program:** each occupation with its O\*NET and RAPIDS codes, status, progress, and LEA colleges.
-- **By LEA college:** every occupation a college is an LEA for.
+- **By occupation:** every occupation in alphabetical order, with the programs that include it and their LEA colleges.
 - **Search and filter:** search by occupation, code, DAS number, or college, and filter by status.
 
 Sector groups are an organizing aid and are not in the source sheet.
+
+## Statewide CAI Awards Tracker
+
+California Apprenticeship Initiative applications and awards for fiscal years 2021-22 through 2026-27, including the October 30, 2026 award round. It is part of the Statewide Apprenticeship Data Toolkit.
+
+- **Filters:** region, college or institution, fiscal year, outcome, award type, program type, and a search box, plus an Orange County only switch and a reset button.
+- **Awarded by fiscal year:** funded dollars by year, split by region.
+- **Awarded by region:** funded dollars split by award type. Click a region to see its colleges.
+- **All applications:** every application in a paged list, with its outcome and any notes.
+- **How outcomes are counted:** dollar totals use only funded rows. An application funded in a later round shows as Funded with a note and is left out of the totals so the award is not counted twice. Previously funded applications are left out of the funding rate.
 
 ## Production Technician Pathway Planner
 
